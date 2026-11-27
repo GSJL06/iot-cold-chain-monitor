@@ -1,0 +1,44 @@
+# Parámetros del motor de alertas (docs/alert-rules.md, docs/alert-engine-design.md).
+# Valores iniciales [SUPUESTO]. Cambiarlos cambia el comportamiento de las alertas:
+# vuelve a ejecutar la prueba de escenario de 24 h (tests/integration/alert_engine) después de tocarlos.
+version: 1
+
+period_s: 60          # periodo de telemetría de referencia (docs/mqtt-contract.md, sección 2)
+stale_after_s: 180    # 3 x periodo. Más silencio que esto = dispositivo mudo (R03) y datos obsoletos
+lookback_min: 360     # ventana de lecturas que mira cada evaluación (6 h)
+max_future_s: 300     # ts futuro tolerado: mismo límite que el ingestor (clock_skew)
+
+# Rango objetivo y variación máxima por clase de almacenamiento.
+# El rango de cada dispositivo se lee de la tabla devices (fuente de verdad); min_c y max_c
+# de aquí se conservan como referencia y un test comprueba que coinciden con 003_seed.sql.
+classes:
+  REFRIGERATED: {min_c: 2.0, max_c: 8.0, max_rate_c_per_min: 0.5}
+  FROZEN: {min_c: -25.0, max_c: -15.0, max_rate_c_per_min: 0.5}
+  ULTRA_FROZEN: {min_c: -90.0, max_c: -60.0, max_rate_c_per_min: 1.0}
+
+rules:
+  R01:  # TEMP_EXCURSION
+    warning_after_s: 300
+    critical_after_s: 900
+    resolve_in_range_readings: 3
+  R02:  # RAPID_CHANGE
+    min_fast_readings: 3
+  R03:  # DEVICE_SILENT (el umbral de apertura es stale_after_s)
+    critical_after_s: 600
+    resolve_new_readings: 2
+  R04:  # LOW_BATTERY
+    warning_below_pct: 20
+    critical_below_pct: 10
+    resolve_at_pct: 30
+  R05:  # POWER_ON_BACKUP
+    warning_after_s: 600
+    critical_after_s: 3600
+    resolve_not_backup_readings: 2
+  R06:  # WEAK_SIGNAL (media móvil de 5 lecturas)
+    open_below_dbm: -100
+    resolve_above_dbm: -95
+
+notifications:
+  notifiable_rules: [R01, R03, R04, R05]
+  reminder_every_s: 1800        # recordatorio de alertas CRITICAL sin ACK
+  resolved_window_s: 86400      # un aviso de "resuelta" pendiente caduca a las 24 h
