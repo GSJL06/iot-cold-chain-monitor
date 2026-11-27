@@ -92,6 +92,41 @@ services:
       retries: 3
       start_period: 20s
 
+  alert-engine:
+    build:
+      context: .
+      dockerfile: services/alert-engine/Dockerfile
+    image: coldchain-alert-engine:dev
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+    volumes:
+      - ./config:/app/config:ro
+    environment:
+      DB_HOST: timescaledb
+      DB_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:?falta POSTGRES_DB en .env}
+      ALERT_ENGINE_DB_PASSWORD: ${ALERT_ENGINE_DB_PASSWORD:?falta ALERT_ENGINE_DB_PASSWORD en .env}
+      NOTIFIER: ${NOTIFIER:-log}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      TICK_S: 15
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    restart: unless-stopped
+    stop_grace_period: 20s
+    healthcheck:
+      test: ["CMD", "python", "-m", "alert_engine.health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
   simulator:
     profiles: ["sim"]
     build:
