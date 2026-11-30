@@ -46,7 +46,7 @@ El ADR 0001 ya fijó que el motor lee la base de datos y no el flujo MQTT. Queda
 - Los dispositivos que nunca enviaron una lectura no generan R03.
 - La v1 no detecta `sensor_drift`.
 
-## Verificación (pendiente hasta el cierre de 4D)
+## Verificación (resuelta en 4D)
 
 - Prototipo sobre PostgreSQL 16 con `validation_24h`: recall 10/10, precisión 14/14, latencia máxima 15 s.
-- Pendiente de medir con el motor real sobre TimescaleDB 2.32: pruebas de integración 13 a 17 de `docs/alert-engine-design.md` y salida en `docs/evidence/4d-alert-engine.txt`.
+- Motor real sobre TimescaleDB 2.32: pruebas de integración 13 a 17 de `docs/alert-engine-design.md` en verde; valores en `docs/metrics.md` y salida en `docs/evidence/4d-alert-engine.txt`.
