@@ -143,7 +143,7 @@ El estado `online` u `offline` sale **solo** de los mensajes `status`, aplicados
 ## 7. Sesión MQTT y confirmación manual
 
 - Cliente: `client_id` fijo (`INGESTOR_ID`, por defecto `ingestor`), usuario `ingestor`, MQTT 3.1.1, `clean_session=False`, keepalive 60 s, reconexión automática (`reconnect_delay_set(1, 30)`).
-- Suscripciones, **solo si la sesión no existía** (`session_present` falso en `on_connect`): al reconectar con sesión viva el broker ya conserva las suscripciones, y volver a suscribir a `status` reentregaría los mensajes retenidos fuera de orden.
+- Suscripciones: se suscribe en cada conexión; Mosquitto 2.0 no restaura suscripciones compartidas tras reiniciar el broker.
   - `$share/ingestor/coldchain/v1/+/+/telemetry` QoS 1 (contrato, sección 2).
   - `coldchain/v1/+/+/status` QoS 1, suscripción normal (la ACL permite su lectura; un `status` duplicado entre réplicas es inocuo porque el `UPSERT` es idempotente).
 - `Client(..., manual_ack=True)`: paho no envía el `PUBACK` al volver de `on_message`. El worker llama a `client.ack(mid, qos)` **tras el `COMMIT`**.

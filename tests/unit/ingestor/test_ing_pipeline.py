@@ -714,3 +714,80 @@ def test_logs_never_leak_payload_or_passwords(schemas: Schemas):
     assert payload_marker not in output
     assert settings.mqtt_password not in output
     assert settings.db_password not in output
+
+
+class _FakeSubscribeClient:
+    """Cliente MQTT mínimo para capturar las llamadas a subscribe en on_connect."""
+
+    def __init__(self) -> None:
+        self.subscriptions: list[Any] = []
+
+    def subscribe(self, topic: Any) -> tuple[int, int]:
+        """Registra el filtro o lista de filtros solicitados al conectar."""
+        self.subscriptions.append(topic)
+        return (0, len(self.subscriptions))
+
+
+@pytest.mark.parametrize("session_present", [True, False])
+def test_mqtt_on_connect_subscribes_regardless_of_session_present(session_present: bool):
+    """En cada conexión exitosa se suscribe a telemetry compartido y status y registra logs."""
+    settings = _make_settings()
+    source_queue: queue.Queue[Message] = queue.Queue(maxsize=10)
+    health_state = HealthState(mqtt_connected=False, db_ok=True)
+    log_buf = io.StringIO()
+    logger = JsonLogger(stream=log_buf, clock=lambda: FIXED_NOW)
+
+    mqtt_src = MqttSource(settings, source_queue, health_state, logger)
+    fake_client = _FakeSubscribeClient()
+    reason_ok = mqtt.ReasonCode(mqtt.PacketTypes.CONNACK, identifier=0)
+
+    assert mqtt_src._client.on_connect == mqtt_src._on_connect
+    mqtt_src._on_connect(
+        fake_client,  # type: ignore[arg-type]
+        None,
+        mqtt.ConnectFlags(session_present),
+        reason_ok,
+        None,
+    )
+
+    assert health_state.mqtt_connected is True
+    assert fake_client.subscriptions == [
+        [
+            ("$share/ingestor/coldchain/v1/+/+/telemetry", 1),
+            ("coldchain/v1/+/+/status", 1),
+        ]
+    ]
+
+    events = [json.loads(line) for line in log_buf.getvalue().splitlines()]
+    assert [e["event"] for e in events] == ["mqtt_connected", "subscribed"]
+    for entry in events:
+        assert entry["session_present"] is session_present
+        assert entry["reason"] == "Success"
+
+
+def test_mqtt_on_connect_failure_does_not_subscribe():
+    """Si reason_code indica fallo, marca mqtt_connected=False y no se suscribe."""
+    settings = _make_settings()
+    source_queue: queue.Queue[Message] = queue.Queue(maxsize=10)
+    health_state = HealthState(mqtt_connected=True, db_ok=True)
+    log_buf = io.StringIO()
+    logger = JsonLogger(stream=log_buf, clock=lambda: FIXED_NOW)
+
+    mqtt_src = MqttSource(settings, source_queue, health_state, logger)
+    fake_client = _FakeSubscribeClient()
+    reason_fail = mqtt.ReasonCode(mqtt.PacketTypes.CONNACK, identifier=135)
+
+    mqtt_src._on_connect(
+        fake_client,  # type: ignore[arg-type]
+        None,
+        mqtt.ConnectFlags(False),
+        reason_fail,
+        None,
+    )
+
+    assert health_state.mqtt_connected is False
+    assert fake_client.subscriptions == []
+
+    events = [json.loads(line) for line in log_buf.getvalue().splitlines()]
+    assert len(events) == 1
+    assert events[0]["event"] == "mqtt_disconnected"

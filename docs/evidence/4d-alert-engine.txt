@@ -1,0 +1,49 @@
+## pytest unitarias + cobertura
+........................................................................ [ 73%]
+..........................                                               [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.12.4-final-0 _______________
+
+Name                                                   Stmts   Miss  Cover
+--------------------------------------------------------------------------
+services\alert-engine\src\alert_engine\__init__.py         1      0   100%
+services\alert-engine\src\alert_engine\__main__.py         4      4     0%
+services\alert-engine\src\alert_engine\app.py             81     20    75%
+services\alert-engine\src\alert_engine\config.py         217     11    95%
+services\alert-engine\src\alert_engine\engine.py         137      5    96%
+services\alert-engine\src\alert_engine\evaluation.py     158     13    92%
+services\alert-engine\src\alert_engine\health.py          36      4    89%
+services\alert-engine\src\alert_engine\logs.py            74      3    96%
+services\alert-engine\src\alert_engine\notify.py         173     11    94%
+services\alert-engine\src\alert_engine\rules.py          111      4    96%
+services\alert-engine\src\alert_engine\store.py          109     57    48%
+--------------------------------------------------------------------------
+TOTAL                                                   1101    132    88%
+98 passed in 1.75s
+
+## escenario validation_24h (5761 ticks, TimescaleDB 2.32)
+============================= test session starts =============================
+platform win32 -- Python 3.12.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\dev\iot-cold-chain-monitor
+configfile: pytest.ini
+plugins: anyio-4.16.0, platformdirs-4.14.7, cov-6.3.0
+collected 6 items
+
+tests\integration\alert_engine\test_ae_facts_db.py .....
+tests\integration\alert_engine\test_ae_scenario_24h.py Lecturas generadas: 17225
+Eventos ground truth: real_fault=10, benign=30, diagnostic=0, limitation=0
+SHA-256 (C:\Users\Jhonathan Garces\AppData\Local\Temp\pytest-of-Jhonathan Garces\pytest-51\test_scenario_24h_with_restart0\v24.jsonl): 1750d10bee85b1d32cb1cffb73f233faf3a926a45f300d7e3bb15ef348c960f2
+
+RECALL=10/10
+PRECISION=14/14
+MAX_LATENCY_S=14.0
+BENIGN_R01=0
+BENIGN_R02=18/30
+TICKS=5761
+ALERTS_TOTAL=34
+NOTIFICATIONS=114
+RESTARTS=12
+ELAPSED_S=201.77
+.
+
+======================== 6 passed in 202.36s (0:03:22) ========================

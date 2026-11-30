@@ -21,7 +21,7 @@ Con la confirmación automática de paho, el `PUBACK` sale al volver de `on_mess
 5. **Aislamiento de mensajes venenosos**: un error de datos o de restricción reprocesa el lote mensaje a mensaje y aparta el culpable a `rejected_messages` como `schema_invalid`. Un error de conexión reintenta sin confirmar.
 6. **Clasificación pura con orden de precedencia fijo** (`validation.classify`), con `NaN`, `Infinity` y `seq` fuera de `integer` tratados como `schema_invalid`. Un topic mal formado es `topic_mismatch`: no se amplía la tabla de motivos del contrato.
 7. **Estado de dispositivo por orden de llegada**, no por `ts`: el `ts` del LWT es el de la conexión y una comparación lo descartaría.
-8. **Suscripciones solo con sesión nueva** (`session_present` falso) para no reentregar mensajes `status` retenidos fuera de orden.
+8. **Suscripciones**: se suscribe en cada conexión; Mosquitto 2.0 no restaura suscripciones compartidas tras reiniciar el broker.
 9. **Lote ≤ 20** (`max_inflight_messages` del broker) forzado en la configuración.
 10. **Límite de rechazos almacenados** (120 por minuto) para que un dispositivo autenticado no llene `rejected_messages`.
 11. **Esquema formal de `status.v1`** (`schemas/status.v1.schema.json`) con sus ejemplos y pruebas de contrato.
