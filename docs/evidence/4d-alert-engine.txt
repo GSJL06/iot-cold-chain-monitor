@@ -1,0 +1,270 @@
+## pytest unitarias + cobertura
+........................................................................ [ 73%]
+..........................                                               [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.12.4-final-0 _______________
+
+Name                                                   Stmts   Miss  Cover
+--------------------------------------------------------------------------
+services\alert-engine\src\alert_engine\__init__.py         1      0   100%
+services\alert-engine\src\alert_engine\__main__.py         4      4     0%
+services\alert-engine\src\alert_engine\app.py             81     20    75%
+services\alert-engine\src\alert_engine\config.py         217     11    95%
+services\alert-engine\src\alert_engine\engine.py         137      5    96%
+services\alert-engine\src\alert_engine\evaluation.py     158     13    92%
+services\alert-engine\src\alert_engine\health.py          36      4    89%
+services\alert-engine\src\alert_engine\logs.py            74      3    96%
+services\alert-engine\src\alert_engine\notify.py         173     11    94%
+services\alert-engine\src\alert_engine\rules.py          111      4    96%
+services\alert-engine\src\alert_engine\store.py          109     57    48%
+--------------------------------------------------------------------------
+TOTAL                                                   1101    132    88%
+98 passed in 1.75s
+
+## escenario validation_24h (5761 ticks, TimescaleDB 2.32)
+============================= test session starts =============================
+platform win32 -- Python 3.12.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\dev\iot-cold-chain-monitor
+configfile: pytest.ini
+plugins: anyio-4.16.0, platformdirs-4.14.7, cov-6.3.0
+collected 6 items
+
+tests\integration\alert_engine\test_ae_facts_db.py .....
+tests\integration\alert_engine\test_ae_scenario_24h.py Lecturas generadas: 17225
+Eventos ground truth: real_fault=10, benign=30, diagnostic=0, limitation=0
+SHA-256 (C:\Users\Jhonathan Garces\AppData\Local\Temp\pytest-of-Jhonathan Garces\pytest-51\test_scenario_24h_with_restart0\v24.jsonl): 1750d10bee85b1d32cb1cffb73f233faf3a926a45f300d7e3bb15ef348c960f2
+
+RECALL=10/10
+PRECISION=14/14
+MAX_LATENCY_S=14.0
+BENIGN_R01=0
+BENIGN_R02=18/30
+TICKS=5761
+ALERTS_TOTAL=34
+NOTIFICATIONS=114
+RESTARTS=12
+ELAPSED_S=201.77
+.
+
+======================== 6 passed in 202.36s (0:03:22) ========================
+
+## demo en vivo y reinicio del motor
+    ID  DEVICE        RULE  SEVERITY  STATE         OPENED_AT             DURATION   NOTIFIED
+---------------------------------------------------------------------------------------------
+   507  SIM-HA-003    R03   CRITICAL  RESOLVED      2026-11-30T12:02:11Z  14m 00s    CRITICAL
+   506  SIM-HA-002    R01   CRITICAL  OPEN          2026-11-30T12:00:11Z  21m 30s    CRITICAL
+   505  SIM-HA-002    R02   INFO      RESOLVED      2026-11-30T11:52:11Z  14m 00s    -
+   504  SIM-HA-001    R02   INFO      RESOLVED      2026-11-30T11:40:26Z  44s        -
+   503  SIM-LC-003    R02   INFO      RESOLVED      2026-11-30T11:38:41Z  2m 14s     -
+   502  SIM-LC-001    R02   INFO      RESOLVED      2026-11-30T11:38:41Z  1m 59s     -
+   501  SIM-HA-004    R02   INFO      RESOLVED      2026-11-30T11:38:26Z  2m 59s     -
+   500  SIM-FB-003    R02   INFO      RESOLVED      2026-11-30T11:38:26Z  15s        -
+   499  SIM-FB-002    R02   INFO      RESOLVED      2026-11-30T11:38:26Z  2m 59s     -
+   498  SIM-HA-002    R02   INFO      RESOLVED      2026-11-30T11:38:11Z  14s        -
+   497  SIM-HA-001    R02   INFO      RESOLVED      2026-11-30T11:38:11Z  14s        -
+   496  SIM-FB-001    R02   INFO      RESOLVED      2026-11-30T11:38:11Z  44s        -
+   495  SIM-HA-003    R02   INFO      RESOLVED      2026-11-30T11:37:56Z  15s        -
+   494  SIM-FB-004    R02   INFO      RESOLVED      2026-11-30T11:37:56Z  15s        -
+   493  SIM-LC-004    R02   INFO      RESOLVED      2026-11-30T11:37:41Z  59s        -
+   492  SIM-LC-001    R02   INFO      RESOLVED      2026-11-30T11:37:41Z  14s        -
+   491  SIM-FB-002    R02   INFO      RESOLVED      2026-11-30T11:37:41Z  29s        -
+   490  SIM-LC-003    R02   INFO      RESOLVED      2026-11-30T11:37:26Z  59s        -
+   489  SIM-HA-003    R02   INFO      RESOLVED      2026-11-30T11:37:11Z  14s        -
+   488  SIM-LC-001    R02   INFO      RESOLVED      2026-11-30T11:36:56Z  29s        -
+   487  SIM-HA-001    R02   INFO      RESOLVED      2026-11-30T11:36:56Z  29s        -
+   486  SIM-HA-004    R02   INFO      RESOLVED      2026-11-30T11:36:41Z  44s        -
+   485  SIM-FB-003    R02   INFO      RESOLVED      2026-11-30T11:36:41Z  29s        -
+   484  SIM-LC-003    R02   INFO      RESOLVED      2026-11-30T11:36:26Z  29s        -
+   483  SIM-FB-001    R02   INFO      RESOLVED      2026-11-30T11:36:26Z  59s        -
+   482  SIM-HA-001    R02   INFO      RESOLVED      2026-11-30T11:36:11Z  14s        -
+   481  SIM-FB-004    R02   INFO      RESOLVED      2026-11-30T11:36:11Z  14s        -
+   480  SIM-HA-004    R02   INFO      RESOLVED      2026-11-30T11:35:56Z  15s        -
+   479  SIM-FB-003    R02   INFO      RESOLVED      2026-11-30T11:35:56Z  15s        -
+   478  SIM-FB-002    R02   INFO      RESOLVED      2026-11-30T11:35:56Z  29s        -
+   477  SIM-HA-003    R02   INFO      RESOLVED      2026-11-30T11:35:41Z  29s        -
+   476  SIM-LC-003    R02   INFO      RESOLVED      2026-11-30T11:35:11Z  59s        -
+   475  SIM-HA-001    R02   INFO      RESOLVED      2026-11-30T11:34:56Z  15s        -
+   474  SIM-FB-001    R02   INFO      RESOLVED      2026-11-30T11:34:56Z  59s        -
+   473  SIM-FB-004    R02   INFO      RESOLVED      2026-11-30T11:34:41Z  14s        -
+   472  SIM-FB-003    R02   INFO      RESOLVED      2026-11-30T11:34:41Z  14s        -
+   471  SIM-HA-004    R02   INFO      RESOLVED      2026-11-30T11:34:26Z  29s        -
+   470  SIM-HA-002    R02   INFO      RESOLVED      2026-11-30T11:34:26Z  29s        -
+   469  SIM-LC-004    R02   INFO      RESOLVED      2026-11-30T11:33:56Z  3m 29s     -
+   468  SIM-HA-003    R02   INFO      RESOLVED      2026-11-30T11:33:56Z  1m 14s     -
+   467  SIM-HA-002    R02   INFO      RESOLVED      2026-11-30T11:33:56Z  15s        -
+   466  SIM-FB-004    R02   INFO      RESOLVED      2026-11-30T11:33:56Z  15s        -
+   465  SIM-FB-003    R02   INFO      RESOLVED      2026-11-30T11:33:56Z  29s        -
+   464  SIM-LC-001    R02   INFO      RESOLVED      2026-11-30T11:33:41Z  14s        -
+   463  SIM-FB-001    R02   INFO      RESOLVED      2026-11-30T11:33:41Z  29s        -
+   462  SIM-LC-004    R02   INFO      RESOLVED      2026-11-30T11:33:26Z  15s        -
+   461  SIM-LC-003    R02   INFO      RESOLVED      2026-11-30T11:33:26Z  1m 14s     -
+   460  SIM-FB-002    R02   INFO      RESOLVED      2026-11-30T11:33:26Z  44s        -
+   459  SIM-HA-001    R02   INFO      RESOLVED      2026-11-30T11:32:56Z  15s        -
+   458  SIM-HA-004    R02   INFO      RESOLVED      2026-11-30T11:32:26Z  44s        -
+   457  SIM-HA-002    R02   INFO      RESOLVED      2026-11-30T11:32:26Z  15s        -
+   456  SIM-HA-001    R02   INFO      RESOLVED      2026-11-30T11:32:26Z  15s        -
+   455  SIM-FB-004    R02   INFO      RESOLVED      2026-11-30T11:32:26Z  29s        -
+   454  SIM-LC-003    R02   INFO      RESOLVED      2026-11-30T11:32:11Z  44s        -
+   453  SIM-FB-003    R02   INFO      RESOLVED      2026-11-30T11:32:11Z  1m 14s     -
+   452  SIM-LC-004    R02   INFO      RESOLVED      2026-11-30T11:31:56Z  59s        -
+   451  SIM-FB-002    R02   INFO      RESOLVED      2026-11-30T11:31:56Z  15s        -
+   450  SIM-LC-002    R02   INFO      RESOLVED      2026-11-30T11:31:41Z  14s        -
+   449  SIM-FB-001    R02   INFO      RESOLVED      2026-11-30T11:31:41Z  29s        -
+   448  SIM-LC-001    R02   INFO      RESOLVED      2026-11-30T11:31:26Z  15s        -
+   447  SIM-LC-004    R02   INFO      RESOLVED      2026-11-30T11:30:56Z  29s        -
+   446  SIM-FB-004    R02   INFO      RESOLVED      2026-11-30T11:30:56Z  15s        -
+   445  SIM-FB-001    R02   INFO      RESOLVED      2026-11-30T11:30:56Z  29s        -
+   444  SIM-HA-003    R02   INFO      RESOLVED      2026-11-30T11:30:26Z  29s        -
+   443  SIM-FB-002    R02   INFO      RESOLVED      2026-11-30T11:30:12Z  29s        -
+   442  SIM-HA-002    R02   INFO      RESOLVED      2026-11-30T11:29:57Z  1m 59s     -
+   441  SIM-FB-001    R02   INFO      RESOLVED      2026-11-30T11:29:57Z  15s        -
+   440  SIM-LC-001    R02   INFO      RESOLVED      2026-11-30T11:29:42Z  1m 14s     -
+   439  SIM-LC-003    R02   INFO      RESOLVED      2026-11-30T11:29:27Z  2m 14s     -
+   438  SIM-LC-002    R02   INFO      RESOLVED      2026-11-30T11:29:27Z  15s        -
+   437  SIM-HA-004    R02   INFO      RESOLVED      2026-11-30T11:29:27Z  59s        -
+   436  SIM-LC-004    R02   INFO      RESOLVED      2026-11-30T11:29:12Z  1m 14s     -
+   435  SIM-FB-004    R02   INFO      RESOLVED      2026-11-30T11:29:12Z  14s        -
+   434  SIM-FB-003    R02   INFO      RESOLVED      2026-11-30T11:29:12Z  29s        -
+   433  SIM-HA-002    R02   INFO      RESOLVED      2026-11-30T11:28:42Z  14s        -
+   432  SIM-LC-002    R02   INFO      RESOLVED      2026-11-30T11:28:12Z  14s        -
+   431  SIM-HA-003    R02   INFO      RESOLVED      2026-11-30T11:27:57Z  29s        -
+   430  SIM-HA-001    R02   INFO      RESOLVED      2026-11-30T11:27:57Z  29s        -
+   429  SIM-FB-003    R02   INFO      RESOLVED      2026-11-30T11:27:57Z  15s        -
+   428  SIM-LC-001    R02   INFO      RESOLVED      2026-11-30T11:27:42Z  14s        -
+   427  SIM-HA-002    R02   INFO      RESOLVED      2026-11-30T11:27:27Z  15s        -
+   426  SIM-LC-004    R02   INFO      RESOLVED      2026-11-30T11:26:42Z  1m 29s     -
+   425  SIM-LC-001    R02   INFO      RESOLVED      2026-11-30T11:26:42Z  14s        -
+   424  SIM-HA-003    R02   INFO      RESOLVED      2026-11-30T11:26:42Z  44s        -
+   423  SIM-LC-002    R02   INFO      RESOLVED      2026-11-30T11:26:27Z  15s        -
+   422  SIM-HA-004    R02   INFO      RESOLVED      2026-11-30T11:26:27Z  44s        -
+   421  SIM-FB-001    R02   INFO      RESOLVED      2026-11-30T11:26:27Z  44s        -
+   420  SIM-FB-001    R02   INFO      RESOLVED      2026-11-30T11:25:57Z  15s        -
+   419  SIM-LC-003    R02   INFO      RESOLVED      2026-11-30T11:25:42Z  2m 59s     -
+   418  SIM-HA-001    R02   INFO      RESOLVED      2026-11-30T11:25:42Z  1m 14s     -
+   417  SIM-LC-001    R02   INFO      RESOLVED      2026-11-30T11:25:27Z  29s        -
+   416  SIM-FB-003    R02   INFO      RESOLVED      2026-11-30T11:25:27Z  15s        -
+   415  SIM-LC-004    R02   INFO      RESOLVED      2026-11-30T11:25:12Z  1m 14s     -
+   414  SIM-HA-002    R02   INFO      RESOLVED      2026-11-30T11:24:57Z  44s        -
+   413  SIM-HA-001    R02   INFO      RESOLVED      2026-11-30T11:24:57Z  15s        -
+   412  SIM-LC-003    R02   INFO      RESOLVED      2026-11-30T11:24:42Z  29s        -
+   411  SIM-HA-004    R02   INFO      RESOLVED      2026-11-30T11:24:42Z  44s        -
+   410  SIM-LC-004    R02   INFO      RESOLVED      2026-11-30T11:24:27Z  29s        -
+   409  SIM-LC-002    R02   INFO      RESOLVED      2026-11-30T11:24:27Z  15s        -
+   408  SIM-FB-002    R02   INFO      RESOLVED      2026-11-30T11:24:27Z  29s        -
+   407  SIM-HA-003    R02   INFO      RESOLVED      2026-11-30T11:24:12Z  59s        -
+   406  SIM-FB-004    R02   INFO      RESOLVED      2026-11-30T11:24:12Z  29s        -
+   405  SIM-HA-002    R02   INFO      RESOLVED      2026-11-30T11:23:57Z  29s        -
+   404  SIM-FB-002    R02   INFO      RESOLVED      2026-11-30T11:23:57Z  15s        -
+   403  SIM-LC-004    R02   INFO      RESOLVED      2026-11-30T11:23:42Z  29s        -
+   402  SIM-HA-001    R02   INFO      RESOLVED      2026-11-30T11:23:27Z  15s        -
+   401  SIM-HA-004    R02   INFO      RESOLVED      2026-11-30T11:22:42Z  29s        -
+   400  SIM-FB-002    R02   INFO      RESOLVED      2026-11-30T11:22:42Z  29s        -
+   399  SIM-FB-001    R02   INFO      RESOLVED      2026-11-30T11:22:27Z  44s        -
+   398  SIM-HA-002    R02   INFO      RESOLVED      2026-11-30T11:22:12Z  14s        -
+   397  SIM-HA-001    R02   INFO      RESOLVED      2026-11-30T11:22:12Z  29s        -
+   396  SIM-FB-004    R02   INFO      RESOLVED      2026-11-30T11:21:57Z  29s        -
+   395  SIM-FB-003    R02   INFO      RESOLVED      2026-11-30T11:21:57Z  15s        -
+   394  SIM-HA-003    R02   INFO      RESOLVED      2026-11-30T11:21:42Z  44s        -
+   393  SIM-LC-001    R02   INFO      RESOLVED      2026-11-30T11:21:27Z  1m 59s     -
+   391  SIM-LC-003    R02   INFO      RESOLVED      2026-11-30T11:20:57Z  3m 29s     -
+   382  SIM-LC-004    R02   INFO      RESOLVED      2026-11-30T11:19:27Z  3m 44s     -
+
+## demo en vivo y reinicio del motor
+    ID  DEVICE        RULE  SEVERITY  STATE         OPENED_AT             DURATION   NOTIFIED
+---------------------------------------------------------------------------------------------
+   508  SIM-FB-001    R06   INFO      OPEN          2026-11-30T12:23:33Z  1m 44s     -
+   507  SIM-HA-003    R03   CRITICAL  RESOLVED      2026-11-30T12:02:11Z  14m 00s    CRITICAL
+   506  SIM-HA-002    R01   CRITICAL  OPEN          2026-11-30T12:00:11Z  25m 06s    CRITICAL
+   505  SIM-HA-002    R02   INFO      RESOLVED      2026-11-30T11:52:11Z  14m 00s    -
+   504  SIM-HA-001    R02   INFO      RESOLVED      2026-11-30T11:40:26Z  44s        -
+   503  SIM-LC-003    R02   INFO      RESOLVED      2026-11-30T11:38:41Z  2m 14s     -
+   502  SIM-LC-001    R02   INFO      RESOLVED      2026-11-30T11:38:41Z  1m 59s     -
+   501  SIM-HA-004    R02   INFO      RESOLVED      2026-11-30T11:38:26Z  2m 59s     -
+   500  SIM-FB-003    R02   INFO      RESOLVED      2026-11-30T11:38:26Z  15s        -
+   499  SIM-FB-002    R02   INFO      RESOLVED      2026-11-30T11:38:26Z  2m 59s     -
+   498  SIM-HA-002    R02   INFO      RESOLVED      2026-11-30T11:38:11Z  14s        -
+   497  SIM-HA-001    R02   INFO      RESOLVED      2026-11-30T11:38:11Z  14s        -
+   496  SIM-FB-001    R02   INFO      RESOLVED      2026-11-30T11:38:11Z  44s        -
+   495  SIM-HA-003    R02   INFO      RESOLVED      2026-11-30T11:37:56Z  15s        -
+   494  SIM-FB-004    R02   INFO      RESOLVED      2026-11-30T11:37:56Z  15s        -
+   493  SIM-LC-004    R02   INFO      RESOLVED      2026-11-30T11:37:41Z  59s        -
+   492  SIM-LC-001    R02   INFO      RESOLVED      2026-11-30T11:37:41Z  14s        -
+   491  SIM-FB-002    R02   INFO      RESOLVED      2026-11-30T11:37:41Z  29s        -
+   490  SIM-LC-003    R02   INFO      RESOLVED      2026-11-30T11:37:26Z  59s        -
+   489  SIM-HA-003    R02   INFO      RESOLVED      2026-11-30T11:37:11Z  14s        -
+   488  SIM-LC-001    R02   INFO      RESOLVED      2026-11-30T11:36:56Z  29s        -
+   487  SIM-HA-001    R02   INFO      RESOLVED      2026-11-30T11:36:56Z  29s        -
+   486  SIM-HA-004    R02   INFO      RESOLVED      2026-11-30T11:36:41Z  44s        -
+   485  SIM-FB-003    R02   INFO      RESOLVED      2026-11-30T11:36:41Z  29s        -
+   484  SIM-LC-003    R02   INFO      RESOLVED      2026-11-30T11:36:26Z  29s        -
+   483  SIM-FB-001    R02   INFO      RESOLVED      2026-11-30T11:36:26Z  59s        -
+   482  SIM-HA-001    R02   INFO      RESOLVED      2026-11-30T11:36:11Z  14s        -
+   481  SIM-FB-004    R02   INFO      RESOLVED      2026-11-30T11:36:11Z  14s        -
+   480  SIM-HA-004    R02   INFO      RESOLVED      2026-11-30T11:35:56Z  15s        -
+   479  SIM-FB-003    R02   INFO      RESOLVED      2026-11-30T11:35:56Z  15s        -
+   478  SIM-FB-002    R02   INFO      RESOLVED      2026-11-30T11:35:56Z  29s        -
+   477  SIM-HA-003    R02   INFO      RESOLVED      2026-11-30T11:35:41Z  29s        -
+   476  SIM-LC-003    R02   INFO      RESOLVED      2026-11-30T11:35:11Z  59s        -
+   475  SIM-HA-001    R02   INFO      RESOLVED      2026-11-30T11:34:56Z  15s        -
+   474  SIM-FB-001    R02   INFO      RESOLVED      2026-11-30T11:34:56Z  59s        -
+   473  SIM-FB-004    R02   INFO      RESOLVED      2026-11-30T11:34:41Z  14s        -
+   472  SIM-FB-003    R02   INFO      RESOLVED      2026-11-30T11:34:41Z  14s        -
+   471  SIM-HA-004    R02   INFO      RESOLVED      2026-11-30T11:34:26Z  29s        -
+   470  SIM-HA-002    R02   INFO      RESOLVED      2026-11-30T11:34:26Z  29s        -
+   469  SIM-LC-004    R02   INFO      RESOLVED      2026-11-30T11:33:56Z  3m 29s     -
+   468  SIM-HA-003    R02   INFO      RESOLVED      2026-11-30T11:33:56Z  1m 14s     -
+   467  SIM-HA-002    R02   INFO      RESOLVED      2026-11-30T11:33:56Z  15s        -
+   466  SIM-FB-004    R02   INFO      RESOLVED      2026-11-30T11:33:56Z  15s        -
+   465  SIM-FB-003    R02   INFO      RESOLVED      2026-11-30T11:33:56Z  29s        -
+   464  SIM-LC-001    R02   INFO      RESOLVED      2026-11-30T11:33:41Z  14s        -
+   463  SIM-FB-001    R02   INFO      RESOLVED      2026-11-30T11:33:41Z  29s        -
+   462  SIM-LC-004    R02   INFO      RESOLVED      2026-11-30T11:33:26Z  15s        -
+   461  SIM-LC-003    R02   INFO      RESOLVED      2026-11-30T11:33:26Z  1m 14s     -
+   460  SIM-FB-002    R02   INFO      RESOLVED      2026-11-30T11:33:26Z  44s        -
+   459  SIM-HA-001    R02   INFO      RESOLVED      2026-11-30T11:32:56Z  15s        -
+   458  SIM-HA-004    R02   INFO      RESOLVED      2026-11-30T11:32:26Z  44s        -
+   457  SIM-HA-002    R02   INFO      RESOLVED      2026-11-30T11:32:26Z  15s        -
+   456  SIM-HA-001    R02   INFO      RESOLVED      2026-11-30T11:32:26Z  15s        -
+   455  SIM-FB-004    R02   INFO      RESOLVED      2026-11-30T11:32:26Z  29s        -
+   454  SIM-LC-003    R02   INFO      RESOLVED      2026-11-30T11:32:11Z  44s        -
+   453  SIM-FB-003    R02   INFO      RESOLVED      2026-11-30T11:32:11Z  1m 14s     -
+   452  SIM-LC-004    R02   INFO      RESOLVED      2026-11-30T11:31:56Z  59s        -
+   451  SIM-FB-002    R02   INFO      RESOLVED      2026-11-30T11:31:56Z  15s        -
+   450  SIM-LC-002    R02   INFO      RESOLVED      2026-11-30T11:31:41Z  14s        -
+   449  SIM-FB-001    R02   INFO      RESOLVED      2026-11-30T11:31:41Z  29s        -
+   448  SIM-LC-001    R02   INFO      RESOLVED      2026-11-30T11:31:26Z  15s        -
+   447  SIM-LC-004    R02   INFO      RESOLVED      2026-11-30T11:30:56Z  29s        -
+   446  SIM-FB-004    R02   INFO      RESOLVED      2026-11-30T11:30:56Z  15s        -
+   445  SIM-FB-001    R02   INFO      RESOLVED      2026-11-30T11:30:56Z  29s        -
+   444  SIM-HA-003    R02   INFO      RESOLVED      2026-11-30T11:30:26Z  29s        -
+   443  SIM-FB-002    R02   INFO      RESOLVED      2026-11-30T11:30:12Z  29s        -
+   442  SIM-HA-002    R02   INFO      RESOLVED      2026-11-30T11:29:57Z  1m 59s     -
+   441  SIM-FB-001    R02   INFO      RESOLVED      2026-11-30T11:29:57Z  15s        -
+   440  SIM-LC-001    R02   INFO      RESOLVED      2026-11-30T11:29:42Z  1m 14s     -
+   439  SIM-LC-003    R02   INFO      RESOLVED      2026-11-30T11:29:27Z  2m 14s     -
+   438  SIM-LC-002    R02   INFO      RESOLVED      2026-11-30T11:29:27Z  15s        -
+   437  SIM-HA-004    R02   INFO      RESOLVED      2026-11-30T11:29:27Z  59s        -
+   436  SIM-LC-004    R02   INFO      RESOLVED      2026-11-30T11:29:12Z  1m 14s     -
+   435  SIM-FB-004    R02   INFO      RESOLVED      2026-11-30T11:29:12Z  14s        -
+   434  SIM-FB-003    R02   INFO      RESOLVED      2026-11-30T11:29:12Z  29s        -
+   433  SIM-HA-002    R02   INFO      RESOLVED      2026-11-30T11:28:42Z  14s        -
+   432  SIM-LC-002    R02   INFO      RESOLVED      2026-11-30T11:28:12Z  14s        -
+   431  SIM-HA-003    R02   INFO      RESOLVED      2026-11-30T11:27:57Z  29s        -
+   430  SIM-HA-001    R02   INFO      RESOLVED      2026-11-30T11:27:57Z  29s        -
+   429  SIM-FB-003    R02   INFO      RESOLVED      2026-11-30T11:27:57Z  15s        -
+   428  SIM-LC-001    R02   INFO      RESOLVED      2026-11-30T11:27:42Z  14s        -
+   427  SIM-HA-002    R02   INFO      RESOLVED      2026-11-30T11:27:27Z  15s        -
+   426  SIM-LC-004    R02   INFO      RESOLVED      2026-11-30T11:26:42Z  1m 29s     -
+   425  SIM-LC-001    R02   INFO      RESOLVED      2026-11-30T11:26:42Z  14s        -
+   424  SIM-HA-003    R02   INFO      RESOLVED      2026-11-30T11:26:42Z  44s        -
+   423  SIM-LC-002    R02   INFO      RESOLVED      2026-11-30T11:26:27Z  15s        -
+   422  SIM-HA-004    R02   INFO      RESOLVED      2026-11-30T11:26:27Z  44s        -
+   421  SIM-FB-001    R02   INFO      RESOLVED      2026-11-30T11:26:27Z  44s        -
+   420  SIM-FB-001    R02   INFO      RESOLVED      2026-11-30T11:25:57Z  15s        -
+   419  SIM-LC-003    R02   INFO      RESOLVED      2026-11-30T11:25:42Z  2m 59s     -
+   418  SIM-HA-001    R02   INFO      RESOLVED      2026-11-30T11:25:42Z  1m 14s     -
+   417  SIM-LC-001    R02   INFO      RESOLVED      2026-11-30T11:25:27Z  29s        -
+   416  SIM-FB-003    R02   INFO      RESOLVED      2026-11-30T11:25:27Z  15s        -
+   415  SIM-LC-004    R02   INFO      RESOLVED      2026-11-30T11:25:12Z  1m 14s     -
+   414  SIM-HA-002    R02   INFO      RESOLVED      2026-11-30T11:24:57Z  44s        -
+   411  SIM-HA-004    R02   INFO      RESOLVED      2026-11-30T11:24:42Z  44s        -

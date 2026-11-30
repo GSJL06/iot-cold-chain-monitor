@@ -11,6 +11,7 @@ y este proyecto se adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 - Fase 4B: simulador determinista (modelo térmico, 8 escenarios, plan de validación de 24 h con ground truth), publicación MQTT con backfill y servicio en Compose.
 - Fase 4A: verificada la suscripción compartida `$share` en Mosquitto 2.0.23 (6/6 PASS, `docs/evidence/4a-verify-broker.txt`); ADR 0004 actualizada con el resultado.
 - Fase 4C: ingestor con validación y 5 motivos de rechazo, deduplicación por `(device_id, ts)`, escritura por lotes con confirmación manual tras `COMMIT`, sesión persistente sin pérdida al reiniciar, schema `status.v1` y scripts de verificación, salud y carga.
+- Fase 4D: motor de alertas con reglas R01-R06 e histéresis, una alerta activa por dispositivo y regla, reinicio sin duplicados, avisos por log y Telegram, y validación sobre 24 h simuladas (recall 100 %, precisión 100 %, alerta en ≤ 14 s). Corrección del ingestor: se resuscribe en cada conexión para sobrevivir a reinicios del broker.
 
 ### Added
 

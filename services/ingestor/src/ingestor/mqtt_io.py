@@ -48,7 +48,7 @@ class MqttSource:
         reason_code: mqtt.ReasonCode,
         properties: Any,
     ) -> None:
-        """Actualiza salud y suscribe solo cuando el broker no conserva sesión previa."""
+        """Actualiza salud y suscribe en cada conexión exitosa, tenga o no sesión presente."""
         if reason_code.is_failure:
             self._health_state.mqtt_connected = False
             self._logger.error("mqtt_disconnected", reason=str(reason_code))
@@ -62,19 +62,18 @@ class MqttSource:
             reason=str(reason_code),
         )
 
-        if not session_present:
-            telemetry_topic = (
-                f"$share/{self._settings.shared_group}/coldchain/v1/+/+/telemetry"
-                if self._settings.shared_group
-                else "coldchain/v1/+/+/telemetry"
-            )
-            status_topic = "coldchain/v1/+/+/status"
-            client.subscribe([(telemetry_topic, 1), (status_topic, 1)])
-            self._logger.info(
-                "subscribed",
-                session_present=session_present,
-                reason=str(reason_code),
-            )
+        telemetry_topic = (
+            f"$share/{self._settings.shared_group}/coldchain/v1/+/+/telemetry"
+            if self._settings.shared_group
+            else "coldchain/v1/+/+/telemetry"
+        )
+        status_topic = "coldchain/v1/+/+/status"
+        client.subscribe([(telemetry_topic, 1), (status_topic, 1)])
+        self._logger.info(
+            "subscribed",
+            session_present=session_present,
+            reason=str(reason_code),
+        )
 
     def _on_disconnect(
         self,
