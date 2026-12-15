@@ -63,30 +63,50 @@ Consulta la documentación técnica detallada en [docs/architecture.md](docs/arc
    python scripts/gen_mosquitto_users.py
    ```
 
-4. Levanta la infraestructura, el ingestor y el motor de alertas:
+4. Levanta primero solo la base de datos y el broker:
+
+   ```bash
+   docker compose up -d timescaledb mosquitto
+   docker compose ps
+   ```
+
+   Ambos deben aparecer como `healthy`. Los puertos 1883 (MQTT) y 5432 (PostgreSQL) se publican solo en `127.0.0.1`.
+
+5. Verifica el broker antes de arrancar el ingestor por primera vez:
+
+   ```bash
+   python scripts/verify_broker.py   # autenticación, ACL y suscripción compartida: 6 de 6 PASS
+   ```
+
+   Mosquitto conserva la sesión persistente del ingestor. Si el ingestor ya se ejecutó alguna vez sobre el mismo volumen, la comprobación C3 (suscripción compartida) recibe menos de 20 mensajes aunque el ingestor esté parado. Para repetirla desde cero: `docker compose --profile sim down -v` y vuelve al paso 4.
+
+6. Levanta el ingestor y el motor de alertas:
 
    ```bash
    docker compose up -d --build
    docker compose ps
    ```
 
-   Servicios actuales: `timescaledb`, `mosquitto`, `ingestor` y `alert-engine`. Los puertos 1883 (MQTT) y 5432 (PostgreSQL) se publican solo en `127.0.0.1`.
+   Servicios actuales: `timescaledb`, `mosquitto`, `ingestor` y `alert-engine`.
 
-5. Arranca el simulador (perfil `sim`, escenario `demo` por defecto):
+7. Arranca el simulador (perfil `sim`, escenario `demo` por defecto):
 
    ```bash
    docker compose --profile sim up -d simulator
    ```
 
-6. Verifica que funciona:
+   Si Docker responde `network ... not found` por un contenedor `simulator` de una ejecución anterior, usa `docker compose --profile sim up -d --force-recreate simulator`.
+
+8. Espera unos 2 minutos y comprueba el pipeline y las alertas:
 
    ```bash
-   python scripts/verify_broker.py              # autenticación, ACL y suscripción compartida: 6 comprobaciones
-   python scripts/pipeline_health.py --minutes 5 # retraso de ingestión, p95, huecos de seq, rechazos
-   python scripts/list_alerts.py                 # alertas activas
+   python scripts/pipeline_health.py --minutes 2   # retraso de ingestión, p95, huecos de seq, rechazos
+   python scripts/list_alerts.py                   # alertas activas y recientes
    ```
 
-7. Para detener todo y conservar los datos: `docker compose --profile sim down`. Para borrar también los volúmenes: `docker compose --profile sim down -v`.
+   Si el volumen de la base de datos viene de ejecuciones anteriores, el p95 de una ventana corta puede incluir mensajes antiguos que el ingestor recibe al reconectarse; vuelve a ejecutarlo pasados unos minutos.
+
+9. Para detener todo y conservar los datos: `docker compose --profile sim down`. Para borrar también los volúmenes: `docker compose --profile sim down -v`.
 
 Las notificaciones usan `NOTIFIER=log` por defecto. Para recibirlas en Telegram, define `NOTIFIER=telegram`, `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` en `.env`.
 
