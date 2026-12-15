@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Estado | Fase 4C — diseño (v0.1) |
+| Estado | Fase 4C — implementada; diseño v0.1 |
 | Fecha | 2026-11-26 |
 | Relacionados | `docs/mqtt-contract.md` (secciones 2, 4 y 5), `docs/architecture.md`, `docs/engineering-practices.md` (secciones 5 y 6), `docs/adr/0006-ingestor-at-least-once.md` |
 | Contratos | `schemas/telemetry.v1.schema.json`, `schemas/status.v1.schema.json` |

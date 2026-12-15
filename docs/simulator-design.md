@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Estado | Fase 4B — diseño (v0.1) |
+| Estado | Fase 4B — implementada; diseño v0.1 |
 | Fecha | 2026-11-19 |
 | Relacionados | `docs/mqtt-contract.md`, `docs/alert-rules.md` (secciones 4 y 5), `docs/mvp-plan.md`, `docs/adr/0005-simulador-determinista.md` |
 | Configuración | `config/fleet.yaml`, `config/thermal_models.yaml`, `config/scenario_catalog.yaml`, `config/scenarios/*.yaml` |
