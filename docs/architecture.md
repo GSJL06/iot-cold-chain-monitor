@@ -155,7 +155,7 @@ stateDiagram-v2
 
 Se notifica al abrir, al escalar y al resolver. Un ACK detiene los recordatorios.
 
-## 9. Requisitos no funcionales (objetivos de diseño, aún no medidos)
+## 9. Requisitos no funcionales (objetivos de diseño; valores medidos en `docs/metrics.md`)
 
 | # | Objetivo | Cómo se mide | Se verifica en |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Estado | Fase 4D — diseño (v0.1) |
+| Estado | Fase 4D — implementada; diseño v0.1 |
 | Fecha | 2026-11-27 |
 | Relacionados | `docs/alert-rules.md` (reglas y definiciones operativas), `docs/architecture.md` (secciones 6 y 8), `docs/engineering-practices.md` (secciones 3, 5 y 6), `docs/threat-model.md`, `docs/adr/0007-motor-de-alertas.md` |
 | Configuración | `config/storage_classes.yaml` |

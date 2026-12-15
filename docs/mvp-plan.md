@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Estado | Fase 4 — plan aprobado (v0.1) |
+| Estado | Fase 4 — plan aprobado (v0.1). Fases 4A a 4D completadas; 4E y 4F pendientes |
 | Fecha | 2026-11-18 |
 | Relacionados | `docs/architecture.md`, `docs/engineering-practices.md`, `docs/adr/0004-plan-mvp-por-fases.md` |
 
@@ -43,7 +43,7 @@ Regla de avance: no se empieza una sub-fase hasta cumplir el criterio de la ante
   - Cada escenario produce su firma esperada (por ejemplo `door_open` sube 3–4 °C y vuelve a rango en menos de 5 min).
   - 100 % de los payloads generados validan contra `telemetry.v1.schema.json`.
   - 5 min en tiempo real contra el broker: 12 dispositivos × 5 mensajes = 60 mensajes recibidos.
-- **Entregable visible:** `docker compose up simulator` con mensajes en el broker y `services/simulator/README.md`.
+- **Entregable visible:** `docker compose --profile sim up simulator` con mensajes en el broker y `services/simulator/README.md`.
 
 ### 4C — Ingestor (8 h)
 
